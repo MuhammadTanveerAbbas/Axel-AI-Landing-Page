@@ -67,7 +67,7 @@ A complete, polished marketing experience that:
 **Smooth scroll:** Lenis 1.3  
 **Fonts:** Inter and DM Mono via Google Fonts  
 **Linting:** ESLint 10, Prettier  
-**Deployment:** Vercel / Netlify
+**Deployment:** Vercel
 
 ---
 
