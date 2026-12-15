@@ -1,113 +1,150 @@
-import { Element } from "react-scroll";
+import { useMemo, useState } from "react";
+import { demoPrompts } from "../constants/index.jsx";
 
-import { details, features } from "../constants/index.jsx";
-import Button from "../components/Button.jsx";
+const score = (prompt, text) => {
+  const words = text
+    .toLowerCase()
+    .split(/\W+/)
+    .filter((w) => w.length > 2);
+  const hay =
+    `${prompt.label} ${prompt.user} ${prompt.reply} ${prompt.items.join(" ")}`.toLowerCase();
+  return words.reduce((total, word) => total + (hay.includes(word) ? 1 : 0), 0);
+};
 
-const Features = () => {
+const TryAxel = () => {
+  const [task, setTask] = useState("");
+  const [sent, setSent] = useState("");
+  const [error, setError] = useState("");
+
+  const answer = useMemo(() => {
+    if (!sent) return null;
+    const ranked = demoPrompts
+      .map((prompt) => ({ prompt, points: score(prompt, sent) }))
+      .sort((a, b) => b.points - a.points);
+    return ranked[0].prompt;
+  }, [sent]);
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (!task.trim()) {
+      setError("Type a task first, or pick one of the examples.");
+      setSent("");
+      return;
+    }
+    setError("");
+    setSent(task.trim());
+  };
+
+  const pick = (prompt) => {
+    setTask(prompt.user);
+    setError("");
+    setSent(prompt.user);
+  };
+
   return (
-    <section>
-      <Element name="features">
-        <div className="container">
-          <div
-            className="
-              relative flex md:flex-wrap flex-nowrap
-              border-2 border-s3 rounded-7xl
-              md:overflow-hidden
-              max-md:flex-col max-md:gap-3 max-md:border-none max-md:rounded-none
-              feature-after
-              md:g7
-            "
+    <section id="try" className="section">
+      <div className="container-page text-center">
+        <h2 className="statement mx-auto max-w-[22ch] text-balance">
+          Hand Axel the job you keep putting off.
+        </h2>
+        <p className="lead mx-auto mt-8 max-w-[34rem] text-pretty">
+          Type a task, or pick an example. Axel shows what it would do with it,
+          right here in the demo.
+        </p>
+
+        <div className="mx-auto mt-12 max-w-[620px] text-left">
+          <form
+            onSubmit={submit}
+            noValidate
+            className="flex flex-col gap-3 rounded-panel bg-panel p-4 md:p-5"
           >
-            {features.map(({ id, icon, caption, title, text, button }) => (
-              <div
-                key={id}
-                className="
-                  relative z-2
-                  md:px-10 px-5
-                  md:pb-10 pb-5
-                  flex-50
-                  max-md:flex-320 max-md:g7 max-md:border-2 max-md:border-s3 max-md:rounded-3xl
-                "
+            <label htmlFor="try-task" className="sr-only">
+              Your task
+            </label>
+            <div className="flex flex-wrap gap-3">
+              <input
+                id="try-task"
+                type="text"
+                value={task}
+                onChange={(event) => setTask(event.target.value)}
+                maxLength={200}
+                autoComplete="off"
+                spellCheck="false"
+                placeholder="Cut this recording into clips with captions"
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? "try-error" : undefined}
+                className="field min-w-0 flex-[1_1_14rem] text-[18px]"
+              />
+              <button type="submit" className="btn-main">
+                Try it
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p className="label-mono text-ink-3">
+              Demo · No sign-up · One task
+            </p>
+          </form>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="label-mono mr-1 text-ink-3">Examples</span>
+            {demoPrompts.map((prompt) => (
+              <button
+                key={prompt.id}
+                type="button"
+                onClick={() => pick(prompt)}
+                className="pill-label border-ink/40 text-[14px] transition-colors duration-200 hover:bg-accent-soft max-[767px]:min-h-11"
               >
-                <div className="w-full flex justify-start items-start">
-                  <div className="-ml-3 mb-12 flex flex-col items-center justify-center">
-                    <div className="w-[0.5px] h-16 bg-s3" />
-
-                    <img
-                      src={icon}
-                      alt={title}
-                      className="size-28 object-contain"
-                      loading="lazy"
-                      draggable={false}
-                    />
-                  </div>
-                </div>
-
-                <p className="caption mb-5 max-md:mb-6">{caption}</p>
-                <h2 className="max-w-400 mb-7 h3 text-p4 max-md:mb-6 max-md:h5">
-                  {title}
-                </h2>
-                <p className="mb-11 body-1 max-md:mb-8 max-md:body-3">{text}</p>
-
-                {/* Ensure Button has consistent hover and accessible props */}
-                <Button
-                  icon={button.icon}
-                  aria-label={button.title}
-                  className="transition-colors duration-500 text-p4 hover:text-p1"
-                >
-                  {button.title}
-                </Button>
-              </div>
+                {prompt.label}
+              </button>
             ))}
+          </div>
 
-            {/* Detail list - desktop only */}
-            <ul className="relative flex justify-around flex-grow px-[5%] border-2 border-s3 rounded-7xl max-md:hidden">
-              <div className="absolute bg-s3/20 top-[38%] left-0 right-0 w-full h-[1px] z-10" />
+          <div aria-live="polite" className="mt-6">
+            {error && (
+              <p id="try-error" className="text-[14px] text-danger">
+                {error}
+              </p>
+            )}
 
-              {details.map(({ id, icon, title }) => (
-                <li key={id} className="relative pt-16 px-4 pb-14">
-                  {/* Vertical line between items */}
-                  <div className="absolute top-8 bottom-0 left-1/2 bg-s3/20 w-[1px] h-full z-10" />
-
-                  <div
-                    className="
-                      flex items-center justify-center
-                      mx-auto mb-3
-                      border-2 border-s2 rounded-full
-                      size-20
-                      transition-all duration-500
-                      shadow-500
-                      hover:border-s4
-                      cursor-pointer
-                    "
-                    role="button"
-                    tabIndex={0}
-                    aria-label={title}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ")
-                        e.preventDefault();
-                    }}
-                  >
-                    <img
-                      src={icon}
-                      alt={title}
-                      className="size-17/20 object-contain z-20"
-                      loading="lazy"
-                      draggable={false}
-                    />
-                  </div>
-
-                  <h3 className="relative z-2 max-w-36 mx-auto my-0 base-small text-center uppercase">
-                    {title}
-                  </h3>
-                </li>
-              ))}
-            </ul>
+            {answer && (
+              <div className="demo-rise rounded-panel border border-line bg-panel p-5 md:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="pill-label text-[13px]">Axel's answer</span>
+                  <span className="label-mono text-ink-3">Closest example</span>
+                </div>
+                <p className="mt-4 ml-auto max-w-[85%] rounded-[16px] rounded-br-[6px] border border-ink/25 px-4 py-2.5 text-[15px] leading-snug">
+                  {sent}
+                </p>
+                <p className="mt-4 text-[16px] leading-snug text-ink-2">
+                  {answer.reply}
+                </p>
+                <ul className="mt-3 flex flex-col gap-2">
+                  {answer.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-baseline gap-3 text-[15px]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="label-mono text-ink-3"
+                      >
+                        →
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="label-mono mt-5 border-t border-line pt-3 text-ink-3">
+                  This demo draws from three prepared examples. The live check
+                  runs in the app.
+                </p>
+              </div>
+            )}
           </div>
         </div>
-      </Element>
+      </div>
     </section>
   );
 };
 
-export default Features;
+export default TryAxel;

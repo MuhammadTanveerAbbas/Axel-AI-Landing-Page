@@ -1,158 +1,216 @@
-import { useEffect, useState } from "react";
-import { Link as LinkScroll } from "react-scroll";
-import PropTypes from "prop-types";
-import clsx from "clsx";
+import { useEffect, useRef, useState } from "react";
+import { LogoMark } from "../components/Icons.jsx";
+import { navLinks } from "../constants/index.jsx";
 
-// Separated for clarity and reuse
-const NavLink = ({ title, onClick }) => (
-  <LinkScroll
-    to={title}
-    offset={-100}
-    spy={true}
-    smooth={true}
-    activeClass="nav-active"
-    onClick={onClick}
-    className="
-    base-bold text-p4 uppercase
-    transition-colors duration-500
-    cursor-pointer
-    hover:text-p1
-    max-lg:my-4 max-lg:h5
-    focus:outline-none focus:ring-2 focus:ring-p1
-  "
-    role="link"
-    tabIndex={0}
-    aria-label={`Navigate to ${title}`}
-  >
-    {title}
-  </LinkScroll>
+const Wordmark = ({ className }) => (
+  <span className={"inline-flex items-center gap-2 " + (className ?? "")}>
+    <LogoMark className="size-[22px] shrink-0" />
+    <span className="inline-flex items-baseline gap-1.5">
+      <span className="text-[21px] font-medium leading-none tracking-[-0.045em]">
+        Axel
+      </span>
+      <span className="label-mono text-[10px] leading-none max-[420px]:hidden">
+        AI
+      </span>
+    </span>
+  </span>
 );
 
-NavLink.propTypes = {
-  title: PropTypes.string.isRequired,
-  onClick: PropTypes.func,
-};
+const ThemeIcon = ({ dark }) =>
+  dark ? (
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className="size-[18px] fill-none stroke-current stroke-[1.5]"
+    >
+      <circle cx="10" cy="10" r="3.5" />
+      <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.5 1.5M14.5 14.5L16 16M16 4l-1.5 1.5M5.5 14.5L4 16" />
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className="size-[18px] fill-none stroke-current stroke-[1.5]"
+    >
+      <circle cx="10" cy="10" r="6.5" />
+      <path
+        d="M10 3.5a6.5 6.5 0 0 1 0 13z"
+        className="fill-current stroke-none"
+      />
+    </svg>
+  );
 
 const Header = () => {
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(
+    () => document.documentElement.dataset.theme === "dark",
+  );
+  const menuButton = useRef(null);
+  const panel = useRef(null);
 
-  // Handle scroll event to add background blur
   useEffect(() => {
-    const handleScroll = () => {
-      setHasScrolled(window.scrollY > 32);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#000000" : "#eeece5");
+  }, [dark]);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    if (next) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem("axel-theme", next ? "dark" : "light");
+    } catch {
+      /* private mode: the choice just doesn't persist */
+    }
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const button = menuButton.current;
+    document.body.style.overflow = "hidden";
+    panel.current?.querySelector("a")?.focus();
+
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Tab") return;
+      const links = panel.current?.querySelectorAll("a, button");
+      if (!links?.length) return;
+      const first = links[0];
+      const last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleToggleMenu = () => {
-    setIsOpen((prev) => !prev);
-  };
-
-  const handleCloseMenu = () => {
-    setIsOpen(false);
-  };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      button?.focus();
+    };
+  }, [open]);
 
   return (
-    <header
-      className={clsx(
-        "fixed top-0 left-0 z-50 w-full transition-all duration-500",
-        hasScrolled
-          ? "py-2 bg-black-100 backdrop-blur-[8px]"
-          : "py-10 max-lg:py-4"
-      )}
-      role="banner"
-    >
-      <div className="container flex h-14 items-center max-lg:px-5">
-        {/* Mobile Logo */}
-        <a href="#hero" className="lg:hidden flex-1 cursor-pointer z-2">
-          <img src="/images/Axel.png" width={115} height={55} alt="Axel Logo" />
-        </a>
+    <>
+      <header className="fixed left-1/2 top-2.5 z-[9991] w-max max-w-[calc(100%-120px)] -translate-x-1/2 rounded-b-panel bg-panel shadow-float max-[850px]:left-0 max-[850px]:right-0 max-[850px]:top-0 max-[850px]:w-full max-[850px]:max-w-none max-[850px]:translate-x-0">
+        <div className="flex h-[76px] items-center justify-between gap-6 px-5 max-[850px]:h-[68px] max-[850px]:gap-3 max-[850px]:px-4">
+          <a
+            href="#top"
+            className="ml-2 shrink-0 rounded-md py-2.5 max-[850px]:ml-0"
+          >
+            <Wordmark />
+          </a>
 
-        {/* Navigation Menu */}
-        <div
-          className={clsx(
-            "w-full max-lg:fixed max-lg:top-0 max-lg:left-0 max-lg:w-full max-lg:bg-s2 max-lg:opacity-0 max-lg:transition-opacity max-lg:duration-300",
-            isOpen
-              ? "max-lg:opacity-100 max-lg:pointer-events-auto"
-              : "max-lg:pointer-events-none"
-          )}
-        >
-          <div className="max-lg:relative max-lg:flex max-lg:flex-col max-lg:min-h-screen max-lg:p-6 max-lg:overflow-hidden sidebar-before max-md:px-4">
-            <nav
-              className="max-lg:relative max-lg:z-2 max-lg:my-auto"
-              role="navigation"
+          <nav
+            aria-label="Main"
+            className="hidden items-center gap-1 min-[1180px]:flex"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className="nav-word menu-pill border-transparent"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                dark ? "Switch to light theme" : "Switch to dark theme"
+              }
+              aria-pressed={dark}
+              title={dark ? "Switch to light theme" : "Switch to dark theme"}
+              className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-current transition-colors duration-200 hover:bg-panel-2 max-[850px]:hidden"
             >
-              <ul className="flex max-lg:block max-lg:px-12">
-                <li className="nav-li">
-                  <NavLink title="features" onClick={handleCloseMenu} />
-                  <div className="dot" />
-                  <NavLink title="pricing" onClick={handleCloseMenu} />
-                </li>
-
-                <li className="nav-logo">
-                  {/* Desktop Logo */}
-                  <LinkScroll
-                    to="hero"
-                    offset={-250}
-                    spy
-                    smooth
-                    className="max-lg:hidden transition-transform duration-500 cursor-pointer"
-                  >
-                    <img
-                      src="/images/Axel.png"
-                      width={160}
-                      height={55}
-                      alt="Axel Logo"
-                    />
-                  </LinkScroll>
-                </li>
-
-                <li className="nav-li">
-                  <NavLink title="faq" onClick={handleCloseMenu} />
-                  <div className="dot" />
-                  <NavLink title="download" onClick={handleCloseMenu} />
-                </li>
-              </ul>
-            </nav>
-
-            {/* Background graphic */}
-            <div className="lg:hidden block absolute top-1/2 left-0 w-[960px] h-[380px] translate-x-[-290px] -translate-y-1/2 rotate-90">
-              <img
-                src="/images/bg-outlines.svg"
-                width={960}
-                height={380}
-                alt="background outline"
-                className="relative z-2"
-              />
-              <img
-                src="/images/bg-outlines-fill.png"
-                width={960}
-                height={380}
-                alt="background outline fill"
-                className="absolute inset-0 mix-blend-soft-light opacity-5"
-              />
-            </div>
+              <ThemeIcon dark={dark} />
+            </button>
+            <a
+              href="#download"
+              className="btn-main max-[420px]:px-4 max-[420px]:text-[15px]"
+            >
+              <span className="max-[420px]:hidden">Download Axel</span>
+              <span className="hidden max-[420px]:inline">Download</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button
+              ref={menuButton}
+              type="button"
+              className="menu-pill min-[1180px]:hidden"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen(true)}
+            >
+              Menu
+            </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          onClick={handleToggleMenu}
-          className="lg:hidden z-2 size-10 border-2 border-s4/25 rounded-full flex justify-center items-center"
+      {open && (
+        <div
+          id="site-menu"
+          ref={panel}
+          className="fixed inset-0 z-[9992] flex flex-col bg-page px-6 pb-10 pt-3"
         >
-          <img
-            src={`/images/${isOpen ? "close" : "magic"}.svg`}
-            alt={isOpen ? "Close" : "Open"}
-            className="size-1/2 object-contain"
-          />
-        </button>
-      </div>
-    </header>
+          <div className="flex h-[68px] items-center justify-between">
+            <a href="#top" onClick={() => setOpen(false)}>
+              <Wordmark />
+            </a>
+            <button
+              type="button"
+              className="menu-pill"
+              onClick={() => setOpen(false)}
+            >
+              Close
+            </button>
+          </div>
+
+          <nav aria-label="Menu" className="mt-8 flex flex-col">
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={() => setOpen(false)}
+                className="border-b border-line py-5 text-[clamp(30px,8vw,44px)] leading-none tracking-[-0.03em]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-auto flex flex-col items-start gap-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={dark}
+              className="menu-pill"
+            >
+              <ThemeIcon dark={dark} />
+              {dark ? "Light theme" : "Dark theme"}
+            </button>
+            <a
+              href="#download"
+              onClick={() => setOpen(false)}
+              className="btn-main"
+            >
+              Download Axel
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

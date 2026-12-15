@@ -1,53 +1,117 @@
-import { socials } from "../constants/index.jsx";
+import { useState } from "react";
+import LegalDialog from "../components/LegalDialog.jsx";
+import { LogoMark } from "../components/Icons.jsx";
+import { legal } from "../constants/index.jsx";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "Product tour", href: "#product" },
+      { label: "Ask Axel", href: "#ask" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Download", href: "#download" },
+    ],
+  },
+  {
+    title: "Who it's for",
+    links: [
+      { label: "Creators", href: "#who" },
+      { label: "Teams", href: "#who" },
+      { label: "Builders", href: "#who" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { label: "The numbers", href: "#numbers" },
+      { label: "Security", href: "#security" },
+      { label: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Privacy", doc: "privacy" },
+      { label: "Terms", doc: "terms" },
+      { label: "Contact", href: "#faq" },
+    ],
+  },
+];
 
 const Footer = () => {
+  const [doc, setDoc] = useState(null);
+
   return (
-    <footer className="bg-white dark:bg-[#0b0f29]">
-      <div className="container mx-auto px-4 py-10">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          {/* Copyright */}
-          <div className="text-center md:text-left">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              &copy; {new Date().getFullYear()} Axel. All rights reserved.
+    <footer className="border-t border-line">
+      <div className="container-page py-14 md:py-16">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] md:gap-16">
+          <div>
+            <a href="#top" className="inline-flex items-center gap-2.5 py-2">
+              <LogoMark className="size-[24px] shrink-0" />
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="text-[24px] font-medium leading-none tracking-[-0.045em]">
+                  Axel
+                </span>
+                <span className="label-mono text-[10px] leading-none text-ink-3">
+                  AI
+                </span>
+              </span>
+            </a>
+            <p className="mt-4 max-w-[28ch] text-[15px] leading-snug text-ink-2">
+              The assistant that finishes the work, for creators and teams.
             </p>
           </div>
 
-          {/* Legal Links */}
-          <div className="flex justify-center gap-6 text-sm">
-            <a
-              href="#"
-              className="text-gray-500 dark:text-gray-400 transition-colors duration-300 hover:text-p1"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#"
-              className="text-gray-500 dark:text-gray-400 transition-colors duration-300 hover:text-p1"
-            >
-              Terms of Use
-            </a>
-          </div>
-
-          {/* Social Icons */}
-          <ul className="flex justify-center md:justify-end gap-4">
-            {socials.map(({ id, url, icon, title }) => (
-              <li key={id}>
-                <a
-                  href={url}
-                  aria-label={title}
-                  className="block transition-transform duration-300 hover:scale-110"
-                >
-                  <img
-                    src={icon}
-                    alt={title}
-                    className="w-5 h-5 object-contain"
-                  />
-                </a>
-              </li>
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-4"
+          >
+            {columns.map((column) => (
+              <div key={column.title}>
+                <p className="label-mono text-ink-3">{column.title}</p>
+                <ul className="mt-4 flex flex-col gap-2.5">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      {link.doc ? (
+                        <button
+                          type="button"
+                          onClick={() => setDoc(legal[link.doc])}
+                          className="inline-block py-1 text-[15px] leading-snug text-ink-2 transition-colors duration-200 hover:text-ink"
+                        >
+                          {link.label}
+                        </button>
+                      ) : (
+                        <a
+                          href={link.href}
+                          className="inline-block py-1 text-[15px] leading-snug text-ink-2 transition-colors duration-200 hover:text-ink"
+                        >
+                          {link.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </nav>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          <p className="label-mono text-ink-3">© 2026 Axel AI</p>
+          <a
+            href="https://tanveer-v2-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label-mono text-ink-3 transition-colors duration-200 hover:text-ink"
+          >
+            Made by Tanveer
+          </a>
+          <p className="label-mono text-ink-3">iOS · Android · Windows · Web</p>
         </div>
       </div>
+
+      {doc && <LegalDialog doc={doc} onClose={() => setDoc(null)} />}
     </footer>
   );
 };

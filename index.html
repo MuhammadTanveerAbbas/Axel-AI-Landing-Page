@@ -1,16 +1,39 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eeece5" />
+    <meta
+      name="description"
+      content="Axel AI is a personal assistant for creators and teams. Automate busywork, edit media, keep your data encrypted end to end."
+    />
+    <meta
+      property="og:title"
+      content="Axel AI - The assistant that finishes the work"
+    />
+    <meta
+      property="og:description"
+      content="Automate busywork, edit media and collaborate with your team, with end-to-end encryption by default."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      // Apply the saved theme before paint so there is no flash.
+      try {
+        if (localStorage.getItem("axel-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    </script>
+    <title>Axel AI - The assistant that finishes the work</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/images/Fevicon.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Axel AI</title>
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
