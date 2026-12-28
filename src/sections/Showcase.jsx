@@ -1,7 +1,7 @@
 import SectionHeading from "../components/SectionHeading.jsx";
 import AppWindow from "../components/AppWindow.jsx";
 import Meter from "../components/Meter.jsx";
-import { demoClips, demoPrompts, testimonials } from "../constants/index.jsx";
+import { demoClips, demoPrompts, teamAvatars } from "../constants/index.jsx";
 
 const figures = [
   { label: "Clips ready", value: "5" },
@@ -95,7 +95,7 @@ const AppPreview = () => (
 
     <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
       <span className="flex -space-x-2">
-        {testimonials.map((person) => (
+        {teamAvatars.map((person) => (
           <img
             key={person.id}
             src={person.avatarUrl}

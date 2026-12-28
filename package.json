@@ -1,7 +1,14 @@
 {
-  "name": "ai-assistant-ui",
+  "name": "axel-ai-landing-page",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Editorial landing page for an AI assistant",
+  "author": "Muhammad Tanveer Abbas",
+  "homepage": "https://axel-ai-landing-page.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MuhammadTanveerAbbas/Axel-AI-Landing-Page.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

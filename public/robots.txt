@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://axel-ai-landing-page.vercel.app/sitemap.xml

@@ -48,7 +48,7 @@ const Metrics = () => (
       </dl>
 
       <p className="label-mono mt-6 text-ink-3">
-        No other numbers are claimed on this page.
+        Product figures on this page are explained here or next to the claim.
       </p>
     </div>
   </section>

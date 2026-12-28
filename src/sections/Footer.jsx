@@ -44,7 +44,7 @@ const Footer = () => {
 
   return (
     <footer className="border-t border-line">
-      <div className="container-page py-14 md:py-16">
+      <div className="container-page pt-14 pb-6 md:pt-16 md:pb-6">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] md:gap-16">
           <div>
             <a href="#top" className="inline-flex items-center gap-2.5 py-2">
@@ -97,17 +97,29 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+        <div className="mt-12 flex flex-col items-center gap-3 border-t border-line pt-6 text-center sm:grid sm:grid-cols-3 sm:items-center sm:gap-4 sm:text-left">
           <p className="label-mono text-ink-3">© 2026 Axel AI</p>
-          <a
-            href="https://tanveer-v2-portfolio.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label-mono text-ink-3 transition-colors duration-200 hover:text-ink"
-          >
-            Made by Tanveer
-          </a>
-          <p className="label-mono text-ink-3">iOS · Android · Windows · Web</p>
+          <div className="flex justify-center">
+            <a
+              href="https://muhammadtanveerabbas.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-mono group inline-flex items-center gap-1.5 rounded-full border border-line bg-panel/60 px-3 py-1 text-ink-3 transition-colors duration-200 hover:border-line-2 hover:bg-panel hover:text-ink"
+            >
+              <span>
+                Built by <span className="text-ink-2 transition-colors group-hover:text-ink">Tanveer</span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="text-[10px] leading-none text-ink-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              >
+                ↗
+              </span>
+            </a>
+          </div>
+          <p className="label-mono text-ink-3 sm:text-right">
+            iOS · Android · Windows · Web
+          </p>
         </div>
       </div>
 

@@ -1,0 +1,19 @@
+# Axel AI
+
+> Editorial landing page for an AI assistant. Axel automates busywork, edits media and keeps a team in sync, with end-to-end encryption by default. Runs on iOS, Android, Windows and Web.
+
+## Pages
+
+- [Home](https://axel-ai-landing-page.vercel.app/): the product tour, use cases, Ask Axel demo, the numbers explained, how it works, pricing in dollars per month (Core 19, Team 39, Overdrive 79; yearly billing lowers each), security, FAQ and download.
+
+## Facts
+
+- Product: Axel AI, an AI assistant for creators, teams and builders.
+- Platforms: iOS, Android, Windows and Web, one account.
+- Pricing: monthly or yearly, 14-day money-back guarantee on every paid plan.
+- Security: end-to-end encryption, data deleted only with permission, SSO and SLA on enterprise plans.
+
+## Owner
+
+- [Muhammad Tanveer Abbas](https://muhammadtanveerabbas.vercel.app/), built this site.
+- [Source code](https://github.com/MuhammadTanveerAbbas/Axel-AI-Landing-Page)

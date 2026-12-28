@@ -192,31 +192,10 @@ export const plans = [
   },
 ];
 
-export const testimonials = [
-  {
-    id: "0",
-    name: "Jessica Saunders",
-    role: "Globalnomads",
-    avatarUrl: "/images/testimonials/jessica-saunders.png",
-    comment:
-      "Axel's customer support is second to none. They are like tech superheroes, always on point and responsive.",
-  },
-  {
-    id: "1",
-    name: "Mark Erixon",
-    role: "Vid Capital Intl",
-    avatarUrl: "/images/testimonials/mark-erixon.png",
-    comment:
-      "I was skeptical at first, but now I cannot imagine our operations without it. It is a game changer.",
-  },
-  {
-    id: "2",
-    name: "Melanie Hurst",
-    role: "Cyberleap",
-    avatarUrl: "/images/testimonials/melanie-hurst.png",
-    comment:
-      "Adopting Axel was frictionless. It simplifies our entire content pipeline.",
-  },
+export const teamAvatars = [
+  { id: "0", avatarUrl: "/images/testimonials/jessica-saunders.png" },
+  { id: "1", avatarUrl: "/images/testimonials/mark-erixon.png" },
+  { id: "2", avatarUrl: "/images/testimonials/melanie-hurst.png" },
 ];
 
 export const platforms = [

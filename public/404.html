@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eeece5" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found - Axel AI</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --page: #eeece5;
+        --panel: #f8f7f2;
+        --ink: #0b0b0b;
+        --ink-2: #4f4f49;
+        --ink-3: #62625b;
+        --line: #dad7cd;
+      }
+
+      html[data-theme="dark"] {
+        --page: #000000;
+        --panel: #121211;
+        --ink: #f8f7f2;
+        --ink-2: #a8a8a1;
+        --ink-3: #8a8a83;
+        --line: #2b2b28;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--page);
+        color: var(--ink);
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .mono {
+        font-family: "DM Mono", ui-monospace, Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      main {
+        width: min(100%, 640px);
+        text-align: center;
+      }
+
+      .mark {
+        width: 44px;
+        height: 44px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 28px 0 0;
+        font-size: clamp(38px, 7vw, 64px);
+        font-weight: 400;
+        line-height: 0.96;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 18px auto 0;
+        max-width: 44ch;
+        font-size: 17px;
+        line-height: 1.45;
+        color: var(--ink-2);
+      }
+
+      a.home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        margin-top: 36px;
+        min-height: 44px;
+        padding: 0.62em 1.25em 0.68em;
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--page);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      a.home:hover {
+        opacity: 0.9;
+      }
+
+      a.home:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .frame {
+        position: fixed;
+        inset: 10px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        pointer-events: none;
+      }
+
+      @media (max-width: 480px) {
+        .frame {
+          inset: 6px;
+          border-radius: 18px;
+        }
+      }
+    </style>
+    <script>
+      try {
+        if (localStorage.getItem("axel-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div class="frame" aria-hidden="true"></div>
+    <main>
+      <svg
+        class="mark"
+        viewBox="0 0 64 64"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect width="64" height="64" rx="14" fill="#0b0b0b" />
+        <g transform="translate(14 14) scale(0.75)">
+          <path
+            fill="#f8f7f2"
+            d="M24 5C28.6 5 31.2 8 32.8 12.4L40.2 32.6C41.9 37.2 40 41.6 35.8 41.6C31.8 41.6 28 38.6 24 34.4C20 38.6 16.2 41.6 12.2 41.6C8 41.6 6.1 37.2 7.8 32.6L15.2 12.4C16.8 8 19.4 5 24 5Z"
+          />
+        </g>
+      </svg>
+      <p class="mono">404 · Page not found</p>
+      <h1>This page is not here.</h1>
+      <p>
+        The link may be old, or the address may have a typo. Everything about
+        Axel lives on the home page.
+      </p>
+      <a class="home" href="/">
+        Back to Axel AI
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </main>
+  </body>
+</html>

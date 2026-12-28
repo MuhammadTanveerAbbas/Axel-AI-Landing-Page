@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap");
-
 @import "tailwindcss";
 
 /*
@@ -59,10 +57,6 @@
     near-black page with paper text. The hero stays dark in both,
     and product plates keep their own tinted tone (see tone-* below).
   */
-  :root {
-    color-scheme: light;
-  }
-
   html[data-theme="dark"] {
     color-scheme: dark;
     --color-page: #000000;
@@ -81,12 +75,18 @@
 
   html {
     color-scheme: light;
+  }
+
+  /*
+    Hide scrollbars everywhere (page, dialogs, tables, dropdowns) without
+    disabling scrolling. Wheel, touch, trackpad and keyboard all keep working.
+  */
+  * {
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* legacy Edge and IE */
   }
 
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar {
+  *::-webkit-scrollbar {
     display: none;
     width: 0;
     height: 0;
@@ -209,7 +209,6 @@
   @media (max-width: 767px) {
     min-height: 44px;
   }
-
 }
 
 @utility btn-line {
@@ -231,7 +230,6 @@
   @media (max-width: 767px) {
     min-height: 44px;
   }
-
 }
 
 /* The solid pill for dark panels. Fixed paper colors: the hero stays
@@ -261,7 +259,6 @@
   @media (max-width: 767px) {
     min-height: 44px;
   }
-
 }
 
 @utility menu-pill {
@@ -283,7 +280,6 @@
   @media (max-width: 767px) {
     min-height: 44px;
   }
-
 }
 
 @utility pill-label {

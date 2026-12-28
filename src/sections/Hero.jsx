@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { demoClips, demoPrompts, testimonials } from "../constants/index.jsx";
+import { demoClips, demoPrompts, teamAvatars } from "../constants/index.jsx";
 
 const nextUp = demoPrompts[2].items;
 
@@ -168,7 +168,7 @@ const Hero = () => {
                     </div>
                     <div className="mt-4 flex items-center gap-3">
                       <span className="flex -space-x-2">
-                        {testimonials.map((person) => (
+                        {teamAvatars.map((person) => (
                           <img
                             key={person.id}
                             src={person.avatarUrl}

@@ -9,7 +9,6 @@ import Metrics from "./sections/Metrics.jsx";
 import Showcase from "./sections/Showcase.jsx";
 import HowItWorks from "./sections/HowItWorks.jsx";
 import Pricing from "./sections/Pricing.jsx";
-import Testimonials from "./sections/Testimonials.jsx";
 import Security from "./sections/Security.jsx";
 import Faq from "./sections/Faq.jsx";
 import Download from "./sections/Download.jsx";
@@ -43,7 +42,6 @@ const App = () => {
         <Showcase />
         <HowItWorks />
         <Pricing />
-        <Testimonials />
         <Security />
         <Faq />
         <Download />

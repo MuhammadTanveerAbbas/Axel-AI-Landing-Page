@@ -1,0 +1,21 @@
+{
+  "name": "Axel AI",
+  "short_name": "Axel",
+  "description": "Editorial landing page for an AI assistant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eeece5",
+  "theme_color": "#eeece5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
+  ]
+}
